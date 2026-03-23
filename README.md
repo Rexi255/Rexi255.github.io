@@ -176,9 +176,6 @@
                     <button data-target="tab-praxis" class="tab-btn nav-pill px-3 py-1.5 rounded-md text-xs font-semibold text-zinc-300 flex items-center gap-1.5 whitespace-nowrap">
                         <i class="ph ph-buildings text-base"></i> Praxisbeispiel
                     </button>
-                    <button data-target="tab-ailab" class="tab-btn nav-pill px-3 py-1.5 rounded-md text-xs font-semibold text-zinc-300 flex items-center gap-1.5 border-primary/30 bg-primary/5 whitespace-nowrap ml-1">
-                        <i class="ph ph-magic-wand text-base text-primary"></i> AI Lab
-                    </button>
                 </nav>
             </div>
         </div>
@@ -273,18 +270,7 @@
                     </div>
                 </button>
 
-                <!-- Tile 7: AI Lab -->
-                <button onclick="document.querySelector('[data-target=\'tab-ailab\']').click()" class="bento-card group relative overflow-hidden flex items-end p-6 text-left border-primary/30">
-                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-500"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
-                    <div class="relative z-10 w-full">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(59,130,246,0.5)]">
-                            <i class="ph-fill ph-magic-wand text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-1">AI Security Lab</h3>
-                        <p class="text-sm text-zinc-300">Live Phishing & Threat Analysis</p>
-                    </div>
-                </button>
+
 
             </div>
         </section>
@@ -746,90 +732,14 @@
             </div>
         </section>
 
-        <!-- TAB 7: AI Lab -->
-        <section id="tab-ailab" class="tab-content">
-            <div class="mb-6">
-                <h2 class="text-3xl font-bold text-white mb-2">AI Security Lab <span class="text-zinc-500 font-light">/ Threat Intelligence</span></h2>
-                <p class="text-zinc-400">Nutze modernste LLM-Technologie, um verdächtige Texte, E-Mails oder Nachrichten auf Social Engineering Muster zu analysieren.</p>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                
-                <!-- Input Area -->
-                <div class="bento-card p-6 flex flex-col h-full">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-                            <i class="ph-fill ph-file-text text-xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Payload Input</h3>
-                    </div>
-                    <p class="text-sm text-zinc-400 mb-4">Füge hier verdächtige E-Mails, SMS-Nachrichten oder Chatverläufe ein. Die KI wird den Text auf manipulative psychologische Hebel untersuchen.</p>
-                    
-                    <textarea id="ai-input" rows="8" class="w-full bg-black/50 border border-white/10 rounded-xl p-4 text-sm text-zinc-200 focus:outline-none focus:border-primary transition-colors resize-none mb-4" placeholder="Beispiel: WICHTIG! Ihr PayPal-Konto wurde aus Sicherheitsgründen eingeschränkt. Bitte bestätigen Sie Ihre Identität innerhalb von 24 Stunden über diesen Link, andernfalls wird eine Gebühr von 49,99€ fällig..."></textarea>
-                    
-                    <button id="btn-analyze" class="mt-auto w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2">
-                        ✨ KI-Analyse starten
-                    </button>
-                </div>
 
-                <!-- Output Area -->
-                <div class="bento-card p-6 flex flex-col h-full bg-gradient-to-br from-surface to-background relative overflow-hidden">
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary">
-                                <i class="ph-fill ph-radar text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">Threat Report</h3>
-                        </div>
-                        <div id="ai-status" class="px-3 py-1 bg-zinc-800 text-zinc-400 rounded-full text-xs font-bold border border-zinc-700">Waiting for Input</div>
-                    </div>
-
-                    <div id="ai-results-placeholder" class="flex-grow flex flex-col items-center justify-center text-center opacity-50">
-                        <i class="ph-fill ph-shield-magnifying-glass text-6xl text-zinc-600 mb-4"></i>
-                        <p class="text-zinc-400 text-sm max-w-xs">Die Analyseergebnisse, erkannte psychologische Hebel und die finale Gefahreneinstufung werden hier angezeigt.</p>
-                    </div>
-
-                    <div id="ai-results" class="hidden flex-col gap-6 flex-grow">
-                        <!-- Threat Level -->
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2 block">Bedrohungsstufe</span>
-                            <div id="res-threat-level" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-lg">
-                                <!-- Populated dynamically -->
-                            </div>
-                        </div>
-
-                        <!-- Detected Levers -->
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2 block">Erkannte psychologische Hebel</span>
-                            <div id="res-levers" class="flex flex-wrap gap-2">
-                                <!-- Populated dynamically -->
-                            </div>
-                        </div>
-
-                        <!-- Explanation -->
-                        <div class="flex-grow">
-                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2 block">KI-Bewertung</span>
-                            <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
-                                <p id="res-explanation" class="text-sm text-zinc-300 leading-relaxed"></p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Loading Overlay -->
-                    <div id="ai-loading" class="hidden absolute inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center z-10">
-                        <div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-4"></div>
-                        <p class="text-primary font-bold animate-pulse">Analysiere Vektoren...</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
 
     </main>
 
     <!-- Script Section -->
     <script>
-        const apiKey = ""; // API Key provided by execution environment
+
         
         // Data Base for Tab 2
         const attacksData = [
@@ -845,99 +755,7 @@
             { id: 'jail', cat: 'data', icon: 'ph-lock-open', title: 'Jailbreak & Rooting', short: 'Aufhebung der System-Sandboxes', text: 'Smartphones nutzen Sandbox-Technologien (Apps sind isoliert). Jailbreaking/Rooting hebelt dies aus (oft von Nutzern für Sideloading gemacht). Angreifer nutzen dies aus, da Malware auf einem gerooteten Gerät uneingeschränkten Zugriff auf das Dateisystem und Passwörter im Speicher anderer Apps hat.' }
         ];
 
-        // AI Integration Logic
-        async function fetchWithRetry(url, options, maxRetries = 5) {
-            let delays = [1000, 2000, 4000, 8000, 16000];
-            for (let i = 0; i < maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                    return await response.json();
-                } catch (error) {
-                    if (i === maxRetries - 1) throw error;
-                    await new Promise(resolve => setTimeout(resolve, delays[i]));
-                }
-            }
-        }
 
-        async function analyzeWithGemini() {
-            const inputField = document.getElementById('ai-input');
-            const text = inputField.value.trim();
-            if (!text) return;
-
-            // UI Updates
-            document.getElementById('ai-results-placeholder').classList.add('hidden');
-            document.getElementById('ai-results').classList.add('hidden');
-            document.getElementById('ai-loading').classList.remove('hidden');
-            document.getElementById('ai-status').innerText = 'Analyzing...';
-            document.getElementById('ai-status').className = 'px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-bold border border-primary/30 animate-pulse';
-            
-            const prompt = `Du bist ein Senior IT-Security Analyst. Analysiere den folgenden potenziellen Phishing-Text auf psychologische Social Engineering Taktiken. 
-            Antworte AUSSCHLIESSLICH in diesem JSON-Format, keine Markdown-Formatierung, nur das nackte JSON:
-            {
-                "threatLevel": "Gering" | "Mittel" | "Kritisch",
-                "levers": ["Liste von 1-4 psychologischen Hebeln, z.B. Dringlichkeit, Autorität, Neugier, Gier, Hilfsbereitschaft"],
-                "explanation": "Kurze, professionelle Erklärung (max 3 Sätze), warum dieser Text gefährlich ist und wie die Taktiken wirken."
-            }
-            Text zur Analyse: "${text}"`;
-
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-            const payload = {
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: "application/json" }
-            };
-
-            try {
-                const data = await fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                const result = JSON.parse(responseText);
-
-                // Populate Threat Level
-                const threatDiv = document.getElementById('res-threat-level');
-                if(result.threatLevel === 'Kritisch') {
-                    threatDiv.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-lg bg-red-500/20 text-red-400 border border-red-500/30';
-                    threatDiv.innerHTML = '<i class="ph-fill ph-warning-octagon"></i> KRITISCH';
-                } else if(result.threatLevel === 'Mittel') {
-                    threatDiv.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-lg bg-orange-500/20 text-orange-400 border border-orange-500/30';
-                    threatDiv.innerHTML = '<i class="ph-fill ph-warning"></i> MITTEL';
-                } else {
-                    threatDiv.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-                    threatDiv.innerHTML = '<i class="ph-fill ph-shield-check"></i> GERING';
-                }
-
-                // Populate Levers
-                const leversDiv = document.getElementById('res-levers');
-                leversDiv.innerHTML = result.levers.map(lever => 
-                    `<span class="px-3 py-1.5 bg-white/10 border border-white/20 rounded-md text-sm text-zinc-200 shadow-sm">${lever}</span>`
-                ).join('');
-
-                // Populate Explanation
-                document.getElementById('res-explanation').innerText = result.explanation;
-
-                // Show Results
-                document.getElementById('ai-status').innerText = 'Analysis Complete';
-                document.getElementById('ai-status').className = 'px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-bold border border-emerald-500/30';
-                document.getElementById('ai-results').classList.remove('hidden');
-                document.getElementById('ai-results').classList.add('flex');
-
-            } catch (err) {
-                console.error("Analysis failed:", err);
-                document.getElementById('ai-status').innerText = 'Analysis Failed';
-                document.getElementById('ai-status').className = 'px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-bold border border-red-500/30';
-                document.getElementById('res-explanation').innerText = "Verbindungsfehler zur AI-Engine. Bitte versuchen Sie es später erneut.";
-                document.getElementById('ai-results').classList.remove('hidden');
-                document.getElementById('ai-results').classList.add('flex');
-            } finally {
-                document.getElementById('ai-loading').classList.add('hidden');
-            }
-        }
-
-        document.getElementById('btn-analyze').addEventListener('click', analyzeWithGemini);
 
         // Tab Logic
         const tabs = document.querySelectorAll('.tab-btn');
